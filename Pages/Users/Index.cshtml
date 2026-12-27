@@ -1,0 +1,104 @@
+@page
+@model Task5.Pages.Users.IndexModel
+@{
+    ViewData["Title"] = "Users";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Users</h1>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+  <div class="alert alert-success alert-dismissible" role="status">
+    @Model.StatusMessage
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+}
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+  <div class="alert alert-warning alert-dismissible" role="alert">
+    @Model.ErrorMessage
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+}
+
+<div class="card">
+  <div class="card-body p-0">
+    <form method="post" id="usersForm">
+      <div class="toolbar d-flex flex-wrap align-items-center gap-2 p-3 border-bottom">
+        <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" title="Block the selected users">
+          <button type="submit" asp-page-handler="Block" id="btnBlock" class="btn btn-primary" disabled>
+            <i class="bi bi-lock" aria-hidden="true"></i> Block
+          </button>
+        </span>
+        <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" title="Unblock the selected users">
+          <button type="submit" asp-page-handler="Unblock" id="btnUnblock" class="btn btn-outline-secondary" disabled aria-label="Unblock selected users">
+            <i class="bi bi-unlock" aria-hidden="true"></i>
+          </button>
+        </span>
+        <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" title="Delete the selected users">
+          <button type="submit" asp-page-handler="Delete" id="btnDelete" class="btn btn-outline-danger" disabled aria-label="Delete selected users">
+            <i class="bi bi-trash" aria-hidden="true"></i>
+          </button>
+        </span>
+        <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" title="Delete the selected unverified users">
+          <button type="submit" asp-page-handler="DeleteUnverified" id="btnDeleteUnverified" class="btn btn-outline-danger" disabled aria-label="Delete selected unverified users">
+            <i class="bi bi-envelope-x" aria-hidden="true"></i>
+          </button>
+        </span>
+        <div class="ms-auto">
+          <label for="userFilter" class="visually-hidden">Filter users</label>
+          <input type="search" id="userFilter" class="form-control form-control-sm filter-input" placeholder="Filter" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="usersTable">
+          <thead class="table-light">
+            <tr>
+              <th scope="col" class="col-check">
+                <input class="form-check-input" type="checkbox" id="selectAll" aria-label="Select or deselect all users" />
+              </th>
+              <th scope="col">Name</th>
+              <th scope="col">E-mail</th>
+              <th scope="col">Status</th>
+              <th scope="col">Last seen</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (Model.Users.Count == 0)
+            {
+              <tr>
+                <td colspan="5" class="text-center text-body-secondary py-4">No users found.</td>
+              </tr>
+            }
+            @foreach (var user in Model.Users)
+            {
+              <tr data-name="@user.Name.ToLowerInvariant()" data-email="@user.Email.ToLowerInvariant()">
+                <td class="col-check">
+                  <input class="form-check-input row-check" type="checkbox" name="selectedIds" value="@user.Id"
+                         data-status="@user.Status" aria-label="Select @user.Name" />
+                </td>
+                <td>
+                  <div class="fw-medium">@user.Name</div>
+                  @if (user.Id == Model.CurrentUserId)
+                  {
+                    <div class="small text-body-secondary">You</div>
+                  }
+                </td>
+                <td>@user.Email</td>
+                <td>
+                  <span class="status-text status-@user.Status.ToString().ToLowerInvariant()">@user.StatusText</span>
+                </td>
+                <td>
+                  <span data-bs-toggle="tooltip" title="@Model.ExactTime(user)">@Model.RelativeTime(user)</span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+@page
+@model Task5.Pages.Account.ConfirmEmailModel
+@{
+    ViewData["Title"] = "E-mail confirmation";
+}
+
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <div class="card-body p-4">
+      <h1 class="h5 mb-3">E-mail confirmation</h1>
+
+      <div class="alert @(Model.Success ? "alert-success" : "alert-warning")" role="status">@Model.Message</div>
+
+      <a class="btn btn-primary w-100" asp-page="/Account/Login">Go to sign in</a>
+    </div>
+  </div>
+</div>

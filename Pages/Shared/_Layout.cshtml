@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@ViewData["Title"] - User Management</title>
+  <link rel="stylesheet" href="~/lib/bootstrap.min.css" asp-append-version="true" />
+  <link rel="stylesheet" href="~/lib/bootstrap-icons.min.css" asp-append-version="true" />
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-light">
+  <header>
+    <nav class="navbar bg-white border-bottom">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" asp-page="/Index">User Management</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+          <div class="d-flex align-items-center gap-3">
+            <span class="text-body-secondary d-none d-sm-inline">@User.Identity.Name</span>
+            <form method="post" asp-page="/Account/Logout" class="m-0">
+              <button type="submit" class="btn btn-sm btn-outline-secondary">Log out</button>
+            </form>
+          </div>
+        }
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+    @RenderBody()
+  </main>
+
+  <script src="~/lib/bootstrap.bundle.min.js" asp-append-version="true"></script>
+  <script src="~/js/site.js" asp-append-version="true"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

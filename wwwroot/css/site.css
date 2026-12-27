@@ -1,0 +1,54 @@
+body {
+  font-size: 0.95rem;
+}
+
+.auth-wrap {
+  max-width: 420px;
+  margin: 2.5rem auto 0;
+}
+
+.col-check {
+  width: 44px;
+  text-align: center;
+}
+
+.col-check .form-check-input {
+  margin: 0;
+  vertical-align: middle;
+}
+
+.filter-input {
+  width: 220px;
+}
+
+.table td,
+.table th {
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.status-text {
+  font-weight: 500;
+}
+
+.status-active {
+  color: #146c43;
+}
+
+.status-blocked {
+  color: #b02a37;
+}
+
+.status-unverified {
+  color: #6c757d;
+}
+
+tr[hidden] {
+  display: none;
+}
+
+@media (max-width: 575.98px) {
+  .filter-input {
+    width: 100%;
+  }
+}
